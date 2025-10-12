@@ -1,50 +1,42 @@
 # frozen_string_literal: true
 
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe Clients::UpdateCartItemQuantity, type: :model do
-  let(:cart) { instance_double(Cart) }
-  let(:cart_item) { instance_double('CartItem') }
+  subject { described_class.run!(cart_item:, quantity:) }
 
-  before do
-    allow(cart_item).to receive(:cart).and_return(cart)
-  end
+  let(:product) { create(:product) }
+  let(:cart) { create(:cart) }
+  let(:quantity) { 2 }
+  let(:initial_quantity) { 5 }
+  let(:cart_item) { cart.cart_items.create!(product:, quantity: initial_quantity) }
 
-  describe '#execute' do
-    it 'decreases the quantity and updates the cart item when new quantity > 0' do
-      allow(cart_item).to receive(:quantity).and_return(5)
-
-      expect(cart_item)
-        .to receive(:update!)
-        .with(quantity: 3)
-        .and_return(true)
-
-      result = described_class.run!(cart_item: cart_item, quantity: 2)
-
-      expect(result).to eq(cart)
-    end
-
-    it 'destroys the cart item when new quantity reaches zero' do
-      allow(cart_item).to receive(:quantity).and_return(2)
-
-      expect(cart_item)
-        .to receive(:destroy!)
-        .and_return(true)
-
-      result = described_class.run!(cart_item: cart_item, quantity: 2)
-
-      expect(result).to eq(cart)
+  context "when decreasing quantity and item remains in cart" do
+    it "updates the cart_item quantity and returns the cart" do
+      result = subject
+      aggregate_failures do
+        expect(result).to eq(cart)
+        expect(cart_item.reload.quantity).to eq(3)
+      end
     end
   end
 
-  describe 'validations' do
-    it 'adds an error when quantity to remove is higher than current quantity' do
-      allow(cart_item).to receive(:quantity).and_return(1)
+  context "when removing exactly the remaining quantity" do
+    let(:initial_quantity) { 2 }
 
-      outcome = described_class.run(cart_item: cart_item, quantity: 2)
+    it "destroys the cart_item and returns the cart" do
+      subject
+      cart.reload
+      expect(cart.cart_items).to be_empty
+      expect(subject).to eq(cart)
+    end
+  end
 
-      expect(outcome).not_to be_valid
-      expect(outcome.errors.details[:quantity].first[:error]).to eq(:too_high)
+  context "when trying to remove more than available" do
+    let(:initial_quantity) { 1 }
+
+    it "fails with an error" do
+      expect { subject }.to raise_error(ActiveInteraction::InvalidInteractionError)
     end
   end
 end
