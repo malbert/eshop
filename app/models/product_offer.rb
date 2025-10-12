@@ -14,7 +14,7 @@ class ProductOffer
   # The argument should expose 2 methods
   # quantity & price
   def compute_discount(item)
-    (send(rule, item.quantity) * item.price).round(2)
+    (send(rule, item.quantity) * item.unit_price).round(2)
   end
 
   private
