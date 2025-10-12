@@ -43,5 +43,25 @@ RSpec.describe ProductOfferEngine do
         end
       end
     end
+
+    context "when widget has an offer among others" do
+      let(:basket) { Basket.new }
+
+      before do
+        basket.add(product_code: red_widget.code, quantity: 10)
+        basket.add(product_code: green_widget.code, quantity: 8)
+        basket.add(product_code: blue_widget.code, quantity: 6)
+      end
+
+      it "computes the discount" do
+        aggregate_failures do
+          basket.items.map do |item|
+            discount = subject.compute_discount(item)
+            total = item.price * item.quantity
+            expect(discount).to eq(total * 0.75)
+          end
+        end
+      end
+    end
   end
 end

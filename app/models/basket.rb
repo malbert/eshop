@@ -18,7 +18,7 @@ class Basket
   end
 
   def add(product_code:, quantity: 1)
-    product = product_catalog.product(product_code:)
+    product = product_catalog.product(product_code)
     return if product.nil?
 
     item = items.find { |item| item.code?(product_code) }
@@ -34,9 +34,9 @@ class Basket
 
   def total
     basket_price = items.sum(&:total)
-    discount = items.map { |item| product_offers.compute_discount(item) }.reduce(:+)
-    delivery_fees = delivery_rules.compute(basket_price + discount)
-    basket_price - discount + delivery_fees
+    discount = items.map { |item| product_offers.compute_discount(item) }.compact.reduce(:+) || 0.0
+    delivery_fees = delivery_rules.compute(basket_price - discount)
+    (basket_price - discount + delivery_fees).round(2)
   end
 
   private

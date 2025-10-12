@@ -9,10 +9,10 @@ class ProductOfferEngine
   end
 
   def compute_discount(basket_item)
-    binding.irb
     OFFERS
       .select { |offer| offer.applies_to?(basket_item.code) }
-      .map { |offer| offer.compute_discount(basket_item.quantity) }
+      .map { |offer| offer.compute_discount(basket_item.quantity, basket_item.price) }
+      .reduce(:+)
   end
 
   private

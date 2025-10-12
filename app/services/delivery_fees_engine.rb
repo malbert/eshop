@@ -7,7 +7,7 @@ class DeliveryFeesEngine
     FeesTiering.new(90.., 0.0),
   ]
 
-  def self.compute(basket_price)
+  def compute(basket_price)
     TIERS
       .find { |tier| tier.include?(basket_price) }
       .price

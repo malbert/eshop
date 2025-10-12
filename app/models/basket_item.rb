@@ -1,6 +1,8 @@
 class BasketItem
 
-  attr_reader :product, :quantity
+  attr_reader :product
+  attr_accessor :quantity
+
   def initialize(product:, quantity: 0)
     @product = product
     @quantity = quantity
@@ -11,4 +13,7 @@ class BasketItem
     product.code == product_code
   end
 
+  def total
+    price * quantity
+  end
 end

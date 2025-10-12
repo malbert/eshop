@@ -11,8 +11,8 @@ class ProductOffer
     discounted_product_code == product_code
   end
 
-  def compute_discount(quantity)
-    send(:rule, quantity)
+  def compute_discount(quantity, unit_price)
+    (send(rule, quantity) * unit_price).round(2)
   end
 
   private
