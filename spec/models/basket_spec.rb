@@ -3,7 +3,6 @@
 require "rails_helper"
 
 RSpec.describe Basket, type: :model do
-
   describe "#add" do
     let(:basket) { described_class.new }
 
@@ -54,8 +53,8 @@ RSpec.describe Basket, type: :model do
 
     describe "case 1: B01, G01 " do
       before do
-        basket.add(product_code: blue_widget.code , quantity: 1)
-        basket.add(product_code: green_widget.code , quantity: 1)
+        basket.add(product_code: blue_widget.code, quantity: 1)
+        basket.add(product_code: green_widget.code, quantity: 1)
       end
 
       it "returns $37.85" do
@@ -65,7 +64,7 @@ RSpec.describe Basket, type: :model do
 
     describe "case 1: R01, R01 " do
       before do
-        basket.add(product_code: red_widget.code , quantity: 2)
+        basket.add(product_code: red_widget.code, quantity: 2)
       end
 
       it "returns $37.85" do
@@ -75,8 +74,8 @@ RSpec.describe Basket, type: :model do
 
     describe "case 1: R01, G01 " do
       before do
-        basket.add(product_code: red_widget.code , quantity: 1)
-        basket.add(product_code: green_widget.code , quantity: 1)
+        basket.add(product_code: red_widget.code, quantity: 1)
+        basket.add(product_code: green_widget.code, quantity: 1)
       end
 
       it "returns $60.85" do
@@ -86,8 +85,8 @@ RSpec.describe Basket, type: :model do
 
     describe "case 1: B01, B01, R01, R01, R01  " do
       before do
-        basket.add(product_code: blue_widget.code , quantity: 2)
-        basket.add(product_code: red_widget.code , quantity: 3)
+        basket.add(product_code: blue_widget.code, quantity: 2)
+        basket.add(product_code: red_widget.code, quantity: 3)
       end
 
       it "returns $60.85" do

@@ -28,17 +28,17 @@ RSpec.describe ProductOfferEngine do
 
     context "when widget has an offer" do
       let(:basket) { Basket.new }
+      let(:red_widget_expectation) { red_widget.price.round(2) }
 
       before do
-        basket.add(product_code: red_widget.code, quantity: 10)
+        basket.add(product_code: red_widget.code, quantity: 5)
       end
 
       it "computes the discount" do
         aggregate_failures do
           basket.items.map do |item|
             discount = subject.compute_discount(item)
-            total = item.price * item.quantity
-            expect(discount).to eq(total * 0.75)
+            expect(discount).to be_within(0.01).of(red_widget_expectation)
           end
         end
       end
@@ -46,6 +46,9 @@ RSpec.describe ProductOfferEngine do
 
     context "when widget has an offer among others" do
       let(:basket) { Basket.new }
+      let(:red_widget_expectation) { 2.5 * red_widget.price.round(2) }
+      let(:green_widget_expectation) { 0 }
+      let(:blue_widget_expectation) { 0 }
 
       before do
         basket.add(product_code: red_widget.code, quantity: 10)
@@ -57,8 +60,14 @@ RSpec.describe ProductOfferEngine do
         aggregate_failures do
           basket.items.map do |item|
             discount = subject.compute_discount(item)
-            total = item.price * item.quantity
-            expect(discount).to eq(total * 0.75)
+            case item.code
+            when red_widget.code
+              expect(discount).to be_within(0.01).of(red_widget_expectation)
+            when green_widget.code
+              expect(discount).to be_within(0.01).of(green_widget_expectation)
+            when blue_widget.code
+              expect(discount).to be_within(0.01).of(blue_widget_expectation)
+            end
           end
         end
       end

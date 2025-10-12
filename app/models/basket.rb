@@ -1,16 +1,10 @@
-# == Schema Information
-#
-# Table name: carts
-#
-#  id         :bigint           not null, primary key
-#  cart_uuid  :uuid             not null
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#
 class Basket
-
   attr_reader :items
-  def initialize(product_catalog: ProductCatalog.new, delivery_rules: DeliveryFeesEngine.new, product_offers: ProductOfferEngine.new)
+  def initialize(
+      product_catalog: ProductCatalog.new,
+      delivery_rules: DeliveryFeesEngine.new,
+      product_offers: ProductOfferEngine.new
+  )
     @items = []
     @product_catalog = product_catalog
     @delivery_rules = delivery_rules

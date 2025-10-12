@@ -1,5 +1,4 @@
 class BasketItem
-
   attr_reader :product
   attr_accessor :quantity
 
