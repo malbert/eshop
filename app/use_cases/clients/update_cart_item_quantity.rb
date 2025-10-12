@@ -25,6 +25,5 @@ module Clients
 
       errors.add(:quantity, :too_high)
     end
-
   end
 end

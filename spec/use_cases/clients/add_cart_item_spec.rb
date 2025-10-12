@@ -23,7 +23,6 @@ RSpec.describe Clients::AddCartItem, type: :model do
 
 
   context "when cart does not exists" do
-
     it "initializes a new cart" do
       expect { subject }.to change { Cart.count }.by(1)
     end
@@ -65,6 +64,4 @@ RSpec.describe Clients::AddCartItem, type: :model do
       expect { subject }.to raise_error(ActiveInteraction::InvalidInteractionError)
     end
   end
-
-
 end

@@ -1,6 +1,5 @@
 module Clients
   class AddCartItem < BaseUseCase
-
     object :product, class: Product
     object :cart, class: Cart, default: -> { Cart.build }
     integer :quantity, default: 1
@@ -11,6 +10,5 @@ module Clients
       cart_item.save!
       cart
     end
-
   end
 end
