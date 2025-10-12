@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:18.0
+    build: postgres
+    container_name: eshop_db
+    command:
+      - "postgres"
+      - "-c"
+      - "log_statement=all"
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: password
+    ports:
+      - 5432:5432
+    volumes:
+      - pg_data:/var/lib/postgresql/data_eshop/
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d postgres -h 127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+    networks:
+      - eshop-app
+
+  app:
+    build:
+      context: .
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "postgres://postgres:password@db:5432/eshop_development"
+    networks:
+      - eshop-app
+
+networks:
+  eshop-app:
+    driver: bridge
+
+volumes:
+  pg_data:
