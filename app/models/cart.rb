@@ -6,15 +6,6 @@
 #  cart_uuid  :uuid             not null
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
-#  user_id    :bigint
-#
-# Indexes
-#
-#  index_carts_on_user_id  (user_id)
-#
-# Foreign Keys
-#
-#  fk_rails_...  (user_id => users.id)
 #
 class Cart < ApplicationRecord
   belongs_to :user, optional: true
@@ -22,4 +13,12 @@ class Cart < ApplicationRecord
   has_many :products, through: :cart_items
 
   validates :cart_uuid, presence: true
+
+  before_validation :ensure_cart_uuid
+
+  private
+
+  def ensure_cart_uuid
+    self.cart_uuid ||= SecureRandom.uuid
+  end
 end

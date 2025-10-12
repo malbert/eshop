@@ -4,6 +4,7 @@
 #
 #  id         :bigint           not null, primary key
 #  code       :string           not null
+#  currency   :string           default("USD"), not null
 #  name       :string           not null
 #  price      :float            not null
 #  created_at :datetime         not null
