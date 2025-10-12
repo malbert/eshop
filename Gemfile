@@ -53,5 +53,3 @@ group :code_quality, :development, :test do
   gem "rubocop-rails", require: false
   gem "rubocop-rspec", require: false
 end
-
-

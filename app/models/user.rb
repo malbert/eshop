@@ -8,7 +8,6 @@
 #  updated_at :datetime         not null
 #
 class User < ApplicationRecord
-
   has_many :carts
 
   validates :email, presence: true, uniqueness: true

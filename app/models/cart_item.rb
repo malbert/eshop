@@ -19,7 +19,6 @@
 #  fk_rails_...  (product_id => products.id)
 #
 class CartItem < ApplicationRecord
-
   belongs_to :cart
   belongs_to :product
 end
