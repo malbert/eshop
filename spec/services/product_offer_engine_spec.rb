@@ -28,7 +28,7 @@ RSpec.describe ProductOfferEngine do
 
     context "when widget has an offer" do
       let(:basket) { Basket.new }
-      let(:red_widget_expectation) { red_widget.price.round(2) }
+      let(:red_widget_expectation) { red_widget.unit_price.round(2) }
 
       before do
         basket.add(product_code: red_widget.code, quantity: 5)
@@ -46,7 +46,7 @@ RSpec.describe ProductOfferEngine do
 
     context "when widget has an offer among others" do
       let(:basket) { Basket.new }
-      let(:red_widget_expectation) { 2.5 * red_widget.price.round(2) }
+      let(:red_widget_expectation) { 2.5 * red_widget.unit_price.round(2) }
       let(:green_widget_expectation) { 0 }
       let(:blue_widget_expectation) { 0 }
 

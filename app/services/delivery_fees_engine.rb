@@ -1,4 +1,3 @@
-
 class DeliveryFeesEngine
   TIERS = [
     FeesTiering.new(0...50, 4.95),

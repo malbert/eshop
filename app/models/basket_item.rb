@@ -6,13 +6,13 @@ class BasketItem
     @product = product
     @quantity = quantity
   end
-  delegate :price, :code, to: :product
+  delegate :unit_price, :code, to: :product
 
   def code?(product_code)
     product.code == product_code
   end
 
   def total
-    price * quantity
+    unit_price * quantity
   end
 end
