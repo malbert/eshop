@@ -8,6 +8,8 @@
 #  updated_at :datetime         not null
 #
 class Basket
+
+  attr_reader :items
   def initialize(product_catalog: ProductCatalog.new, delivery_rules: DeliveryFeesEngine.new, product_offers: ProductOfferEngine.new)
     @items = []
     @product_catalog = product_catalog
@@ -15,7 +17,7 @@ class Basket
     @product_offers = product_offers
   end
 
-  def add_method(product_code:, quantity: 1)
+  def add(product_code:, quantity: 1)
     product = product_catalog.product(product_code:)
     return if product.nil?
 
@@ -39,5 +41,5 @@ class Basket
 
   private
 
-  attr_reader :items, :product_catalog, :delivery_rules, :product_offers
+  attr_reader :product_catalog, :delivery_rules, :product_offers
 end

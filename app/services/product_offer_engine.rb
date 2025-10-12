@@ -1,7 +1,7 @@
 class ProductOfferEngine
 
   OFFERS = [
-    ProductOffer.new(discounted_product_code:, minimum_amount: 1, discount: 0.5)
+    ProductOffer.new(discounted_product_code: "R01", minimum_amount: 1, discount: 0.5)
   ]
 
   def initialize
@@ -9,8 +9,9 @@ class ProductOfferEngine
   end
 
   def compute_discount(basket_item)
+    binding.irb
     OFFERS
-      .select { |offer| offer.applies_to?(basket_item.product_code) }
+      .select { |offer| offer.applies_to?(basket_item.code) }
       .map { |offer| offer.compute_discount(basket_item.quantity) }
   end
 

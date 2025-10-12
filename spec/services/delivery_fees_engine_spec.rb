@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe DeliveryFeesEngine, type: :model do
+RSpec.describe DeliveryFeesEngine do
   describe ".compute" do
     context "when basket price is below 50" do
       it "returns 4.95 for values strictly less than 50" do

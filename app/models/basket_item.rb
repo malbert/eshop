@@ -5,6 +5,7 @@ class BasketItem
     @product = product
     @quantity = quantity
   end
+  delegate :price, :code, to: :product
 
   def code?(product_code)
     product.code == product_code

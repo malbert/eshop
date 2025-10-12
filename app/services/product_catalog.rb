@@ -1,9 +1,9 @@
 class ProductCatalog
 
   PRODUCTS = [
-    Product.new(code: "R01", currency: "USD", name: "Red Widget", price: 32.95),
-    Product.new(code: "G01", currency: "USD", name: "Green Widget", price: 24.95),
-    Product.new(code: "B01", currency: "USD", name: "Blue Widget", price: 7.95),
+    RED_WIDGET = Product.new(code: "R01", currency: "USD", name: "Red Widget", price: 32.95),
+    GREEN_WIDGET = Product.new(code: "G01", currency: "USD", name: "Green Widget", price: 24.95),
+    BLUE_WIDGET =Product.new(code: "B01", currency: "USD", name: "Blue Widget", price: 7.95),
   ]
 
   def initialize(products: PRODUCTS)
