@@ -33,13 +33,23 @@ class Basket
   end
 
   def total
-    basket_price = items.sum(&:total)
-    discount = items.map { |item| product_offers.compute_discount(item) }.compact.reduce(:+) || 0.0
-    delivery_fees = delivery_rules.compute(basket_price - discount)
-    (basket_price - discount + delivery_fees).round(2)
+    total_without_delivery = basket_price - discount
+    (total_without_delivery + delivery_fees(total_without_delivery)).round(2)
   end
 
   private
 
   attr_reader :product_catalog, :delivery_rules, :product_offers
+
+  def basket_price
+    items.sum(&:total)
+  end
+
+  def discount
+    items.map { |item| product_offers.compute_discount(item) }.compact.reduce(:+) || 0.0
+  end
+
+  def delivery_fees(amount)
+    delivery_rules.compute(amount)
+  end
 end
