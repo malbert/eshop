@@ -4,6 +4,10 @@ This project contains the code for the homework.
 
 It uses a Rails application template... but does not use it, except for the tests.
 
+# Remarks
+To follow the guidelines, I used the word `basket`, but the word `cart` would be more suitable.
+However I kept basket for ease of reading.
+
 # How to run the tests
 Download the code on a local machine.
 You have 2 possibilities.
@@ -45,6 +49,10 @@ The benefits are multiple:
 - Injecting a mock for test purpose
 - Having multiple rules/products/offers depending on the context (country, URL domain)
 
+I split the code between 2 core concepts:
+- models: modelising something
+- services: modelising a process
+
 ## Models
 I used PORO for modeling each entity:
 
@@ -54,7 +62,7 @@ Attributes:
 - code,
 - currency: defaulted here in USD
 - name: the name of the product
-- price: the unit price of the product
+- unit_price: the unit price of the product
 
 ### ProductOffer
 It represents a discount. 
@@ -80,7 +88,22 @@ Attributes:
 - Product: the product 
 - Quantity; the ordered quantity for the product
 
+## Services
+
+### ProductCatalog
+At the moment the product catalog contains only a static list of 3 products.
+It would be the ideal place to add the ActiveRecord layer.
+
+At the moment, it exposes only one methode `product(product_code)` that returns the product if existing.
+
+### DeliveryFeesEngine
+It exposes only one method `compute(basket_price)` that returns the delivery fees.
+
+### ProductOfferEngine
+It exposes only one method `compute_discount(basket_item)`.
+This method checks if there are offers for the product (within basket), and compute the discount of these offers.
+
+Hypothesis: This model takes into account that there cannot be multiple offers on the same product. They will be cumulated.
+However, It would be possible to apply only the best by keeping more information about the applied discount (and not only the amount).
 
 
-
-## ProductCatalog
