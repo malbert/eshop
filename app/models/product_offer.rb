@@ -18,5 +18,4 @@ class ProductOffer
   private
 
   attr_reader :product_code, :engine
-
 end
