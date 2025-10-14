@@ -19,5 +19,4 @@ class ProductOffer
   private
 
   attr_reader :discounted_product_code, :minimum_amount, :discount, :rule
-
 end
