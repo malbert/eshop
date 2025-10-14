@@ -1,6 +1,6 @@
 class ProductOfferEngine
   OFFERS = [
-    ProductOffer.new(discounted_product_code: "R01", minimum_amount: 1, discount: 0.5)
+    ProductOffer.new(product_code: "R01", engine: ProductOffers::NextItemHalfPrice)
   ]
 
   def initialize
@@ -13,6 +13,4 @@ class ProductOfferEngine
       .map { |offer| offer.compute_discount(basket_item) }
       .reduce(:+) || 0.0
   end
-
-  private
 end

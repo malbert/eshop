@@ -2,7 +2,7 @@ class BasketItem
   attr_reader :product
   attr_accessor :quantity
 
-  def initialize(product:, quantity: 0)
+  def initialize(product:, quantity: 1)
     @product = product
     @quantity = quantity
   end

@@ -2,7 +2,9 @@
 
 This project contains the code for the homework.
 
-It uses a Rails application template... but does not use it, except for the tests.
+It uses a Rails application template.
+I was asked to send the code quickly, so I use PORO for a first step.
+I will push an update with active records on branch `active_records`.
 
 # Remarks
 To follow the guidelines, I used the word `basket`, but the word `cart` would be more suitable.
@@ -10,7 +12,7 @@ However I kept basket for ease of reading.
 
 # How to run the tests
 Download the code on a local machine.
-You have 2 possibilities.
+You have 2 possibilities: local or docker.
 
 ## Local installation
 You don't mind installing dependencies on your machine, then go for the normal setup:
@@ -50,11 +52,11 @@ The benefits are multiple:
 - Having multiple rules/products/offers depending on the context (country, URL domain)
 
 I split the code between 2 core concepts:
-- models: modelising something
-- services: modelising a process
+- models: a business representation of a persisted object (in db) or a business concept (e.g. a range of fees delivery)
+- services: modeling a process
 
 ## Models
-I used PORO for modeling each entity:
+I used PORO for modeling each entity.
 
 ### Product
 It represents an element of the catalog.
@@ -70,10 +72,8 @@ Attributes:
 - discounted_product_code: the product for which the discount is available.
 - minimum_amount: the minimum amount of products to be ordered to be eligible for the discount.
 - discount: the % of discount to be applied.
-- rule: a slug representing the formula to compute the discount.
 
 Hypothesis:
-- a rule is applicable on 1 item at a time.
 - it is based on the given discount method. I foresee to refactor depending on the typde of discount.
 
 ### FeesTiering
@@ -81,6 +81,7 @@ It represents any fees that can be applied to a basket, based on its value (here
 Attributes:
 - budget_range: the value of the basket to which this tier applies to.
 - price: the amount of fees to apply.
+This object does not need to be persisted. Personal preference: I prefer working with Poro or ActiveModel than hash.
 
 ### BasketItem
 The modelization of a line in a basket.
