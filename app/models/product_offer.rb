@@ -16,6 +16,8 @@ class ProductOffer
     (item.quantity / 2 * discount * item.unit_price).round(2)
   end
 
+  private
+
   attr_reader :discounted_product_code, :minimum_amount, :discount, :rule
 
 end
