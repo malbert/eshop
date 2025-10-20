@@ -1,5 +1,4 @@
 class Basket
-
   def initialize(
       product_catalog: ProductCatalog.new,
       delivery_rules: DeliveryFeesEngine.new,

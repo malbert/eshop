@@ -20,7 +20,6 @@
 #  fk_rails_...  (product_id => products.id)
 #
 class BasketItem < ApplicationRecord
-
   belongs_to :basket_record, foreign_key: :basket_id
   belongs_to :product
 

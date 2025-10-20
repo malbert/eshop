@@ -1,5 +1,4 @@
 class ProductCatalog
-
   def initialize(scope: Product)
     @scope = Product
   end
