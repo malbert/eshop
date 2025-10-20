@@ -1,9 +1,17 @@
-class Product
-  attr_reader :code, :currency, :name, :unit_price
-  def initialize(code:, currency:, name:, unit_price:)
-    @code = code
-    @currency = currency
-    @name = name
-    @unit_price = unit_price
-  end
+# == Schema Information
+#
+# Table name: products
+#
+#  id         :bigint           not null, primary key
+#  code       :string           not null
+#  currency   :string           default("USD"), not null
+#  name       :string           not null
+#  unit_price :float            not null
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#
+class Product < ApplicationRecord
+
+  has_many :basket_items
+
 end

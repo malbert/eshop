@@ -1,11 +1,29 @@
-class BasketItem
-  attr_reader :product
-  attr_accessor :quantity
+# == Schema Information
+#
+# Table name: basket_items
+#
+#  id         :bigint           not null, primary key
+#  quantity   :integer          default(0), not null
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  basket_id  :bigint           not null
+#  product_id :bigint           not null
+#
+# Indexes
+#
+#  index_basket_items_on_basket_id   (basket_id)
+#  index_basket_items_on_product_id  (product_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (basket_id => baskets.id)
+#  fk_rails_...  (product_id => products.id)
+#
+class BasketItem < ApplicationRecord
 
-  def initialize(product:, quantity: 1)
-    @product = product
-    @quantity = quantity
-  end
+  belongs_to :basket_record, foreign_key: :basket_id
+  belongs_to :product
+
   delegate :unit_price, :code, to: :product
 
   def code?(product_code)
