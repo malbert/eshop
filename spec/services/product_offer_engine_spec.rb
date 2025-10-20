@@ -5,9 +5,9 @@ require "rails_helper"
 RSpec.describe ProductOfferEngine do
   describe ".compute" do
     subject { described_class.new }
-    let(:red_widget) { ProductCatalog::RED_WIDGET }
-    let(:blue_widget) { ProductCatalog::BLUE_WIDGET }
-    let(:green_widget) { ProductCatalog::GREEN_WIDGET }
+    let(:blue_widget) { create(:product, :blue_widget) }
+    let(:red_widget) { create(:product, :red_widget) }
+    let(:green_widget) { create(:product, :green_widget) }
 
     context "when widget has no offer" do
       let(:basket) { Basket.new }
@@ -18,7 +18,7 @@ RSpec.describe ProductOfferEngine do
 
       it "computes 0.0 as discount" do
         aggregate_failures do
-          basket.items.map do |item|
+          basket.basket_items.map do |item|
             discount = subject.compute_discount(item)
             expect(discount).to be_zero
           end
@@ -36,7 +36,7 @@ RSpec.describe ProductOfferEngine do
 
       it "computes the discount" do
         aggregate_failures do
-          basket.items.map do |item|
+          basket.basket_items.map do |item|
             discount = subject.compute_discount(item)
             expect(discount).to be_within(0.01).of(red_widget_expectation)
           end
@@ -58,7 +58,7 @@ RSpec.describe ProductOfferEngine do
 
       it "computes the discount" do
         aggregate_failures do
-          basket.items.map do |item|
+          basket.basket_items.map do |item|
             discount = subject.compute_discount(item)
             case item.code
             when red_widget.code
